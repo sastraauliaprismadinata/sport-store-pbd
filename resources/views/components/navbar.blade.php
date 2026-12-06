@@ -1,7 +1,19 @@
+@php
+    // Mengambil akun yang sedang Login dari session.
+    $loginUser = session('store_user', []);
+    $roleId = (int) ($loginUser['idrole'] ?? 0);
+
+    $username = $loginUser['username'] ?? 'Pengguna';
+    $namaRole = $loginUser['nama_role'] ?? '-';
+
+    // Dua huruf awal username sebagai avatar.
+    $initials = strtoupper(substr($username, 0, 2));
+@endphp
+
 <header class="site-header">
     <div class="topbar">
 
-        {{-- Bagian kiri --}}
+        {{-- Kiri: logo dan nama toko --}}
         <a href="{{ route('dashboard') }}" class="brand">
             <span class="brand-logo">S</span>
 
@@ -11,7 +23,7 @@
             </span>
         </a>
 
-        {{-- Bagian Tengah Navigasi --}}
+        {{-- Tengah: menu sesuai hak akses --}}
         <nav class="nav-center" aria-label="Navigasi utama">
 
             <a href="{{ route('dashboard') }}" class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
@@ -20,6 +32,7 @@
 
             <span class="nav-divider"></span>
 
+            {{-- Semua role memiliki akses minimal ke Data Master --}}
             <details class="nav-dropdown">
                 <summary class="nav-link">
                     Data Master
@@ -27,17 +40,30 @@
                 </summary>
 
                 <div class="dropdown-menu">
+
                     <span>Satuan</span>
-                    <span>Vendor</span>
-                    <span>Role</span>
-                    <span>User</span>
+
+                    @if (in_array($roleId, [1, 2, 3, 4], true))
+                        <span>Vendor</span>
+                    @endif
+
+                    @if ($roleId === 1)
+                        <span>Role</span>
+                        <span>User</span>
+                    @endif
+
                     <span>Barang</span>
-                    <span>Margin Penjualan</span>
+
+                    @if (in_array($roleId, [1, 2, 5], true))
+                        <span>Margin Penjualan</span>
+                    @endif
+
                 </div>
             </details>
 
             <span class="nav-divider"></span>
 
+            {{-- Menu transaksi mengikuti role pengguna --}}
             <details class="nav-dropdown">
                 <summary class="nav-link">
                     Transaksi
@@ -45,36 +71,54 @@
                 </summary>
 
                 <div class="dropdown-menu">
-                    <span>Pengadaan</span>
-                    <span>Penerimaan</span>
-                    <span>Penjualan</span>
-                    <span>Retur</span>
+
+                    @if (in_array($roleId, [1, 2, 3, 4], true))
+                        <span>Pengadaan</span>
+                        <span>Penerimaan</span>
+                    @endif
+
+                    @if (in_array($roleId, [1, 4, 5], true))
+                        <span>Penjualan</span>
+                    @endif
+
+                    @if (in_array($roleId, [1, 2, 3, 4], true))
+                        <span>Retur</span>
+                    @endif
+
                 </div>
             </details>
 
             <span class="nav-divider"></span>
 
+            {{-- Semua role bisa melihat Kartu Stok --}}
             <span class="nav-link nav-disabled">
                 Kartu Stok
             </span>
 
         </nav>
 
-        {{-- Bagian Kanan --}}
+        {{-- Kanan: akun asli dan tombol Logout --}}
         <div class="nav-right">
+
             <div class="account-info">
-                <span class="avatar">AD</span>
+                <span class="avatar">
+                    {{ $initials }}
+                </span>
 
                 <div class="account-text">
-                    <strong>Akun Demo</strong>
-                    <small>Owner (contoh)</small>
+                    <strong>{{ $username }}</strong>
+                    <small>{{ $namaRole }}</small>
                 </div>
             </div>
 
-            <button type="button" class="logout-btn" title="Logout tersedia setelah Login dibuat" disabled>
-                Logout
-            </button>
-        </div>
+            <form action="{{ route('logout') }}" method="POST" class="logout-form">
+                @csrf
 
+                <button type="submit" class="logout-btn">
+                    Logout
+                </button>
+            </form>
+
+        </div>
     </div>
 </header>

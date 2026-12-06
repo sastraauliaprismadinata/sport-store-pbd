@@ -15,3 +15,25 @@ document.addEventListener('keydown', function (event) {
         });
     }
 });
+
+// Mengisi form Login ketika akun demo dipilih.
+document.addEventListener('DOMContentLoaded', function () {
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+
+    document.querySelectorAll('.demo-account').forEach(function (button) {
+        button.addEventListener('click', function () {
+            if (!usernameInput || !passwordInput) return;
+
+            usernameInput.value = button.dataset.demoUsername;
+            passwordInput.value = button.dataset.demoPassword;
+
+            // Menandai role yang sedang dipilih.
+            document.querySelectorAll('.demo-account').forEach(function (item) {
+                item.classList.remove('selected');
+            });
+
+            button.classList.add('selected');
+        });
+    });
+});
