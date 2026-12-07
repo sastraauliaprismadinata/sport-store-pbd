@@ -41,21 +41,37 @@
 
                 <div class="dropdown-menu">
 
-                    <span>Satuan</span>
+                    <a href="{{ route('satuan.index') }}" class="{{ request()->routeIs('satuan.*') ? 'active' : '' }}">
+                        Satuan
+                    </a>
 
-                    @if (in_array($roleId, [1, 2, 3, 4], true))
-                        <span>Vendor</span>
+                    @if (in_array((int) $roleId, [1, 2, 3, 4], true))
+                        <a href="{{ route('vendor.index') }}"
+                            class="{{ request()->routeIs('vendor.*') ? 'active' : '' }}">
+                            Vendor
+                        </a>
                     @endif
 
-                    @if ($roleId === 1)
-                        <span>Role</span>
-                        <span>User</span>
+                    @if ((int) $roleId === 1)
+                        <a href="{{ route('role.index') }}" class="{{ request()->routeIs('role.*') ? 'active' : '' }}">
+                            Role
+                        </a>
+
+                        <a href="{{ route('user.index') }}" class="{{ request()->routeIs('user.*') ? 'active' : '' }}">
+                            User
+                        </a>
                     @endif
 
-                    <span>Barang</span>
+                    <a href="{{ route('barang.index') }}"
+                        class="{{ request()->routeIs('barang.*') ? 'active' : '' }}">
+                        Barang
+                    </a>
 
                     @if (in_array($roleId, [1, 2, 5], true))
-                        <span>Margin Penjualan</span>
+                        <a href="{{ route('margin.index') }}"
+                            class="{{ request()->routeIs('margin.*') ? 'active' : '' }}">
+                            Margin Penjualan
+                        </a>
                     @endif
 
                 </div>

@@ -1,4 +1,8 @@
 
+/* ==============================
+   GLOBAL
+   ============================== */
+
 :root {
     font-family: Arial, Helvetica, sans-serif;
     color: #172b4d;
@@ -19,7 +23,11 @@ a {
     text-decoration: none;
 }
 
-/* Navbar utama */
+
+/* ==============================
+   NAVBAR
+   ============================== */
+
 .site-header {
     background: #ffffff;
     border-bottom: 1px solid #e4e9f1;
@@ -37,7 +45,7 @@ a {
     gap: 24px;
 }
 
-/* Logo dan nama toko */
+/* Logo toko */
 .brand {
     display: flex;
     align-items: center;
@@ -73,7 +81,7 @@ a {
     color: #8792a6;
 }
 
-/* Menu tengah dan pembatas */
+/* Menu navigasi */
 .nav-center {
     display: flex;
     align-items: center;
@@ -111,7 +119,7 @@ a {
     cursor: default;
 }
 
-/* Dropdown Data Master dan Transaksi */
+/* Dropdown navbar */
 .nav-dropdown {
     position: relative;
 }
@@ -144,7 +152,9 @@ a {
     box-shadow: 0 12px 30px rgba(15, 35, 65, 0.12);
 }
 
-.dropdown-menu span {
+.dropdown-menu span,
+.dropdown-menu a {
+    display: block;
     padding: 11px 12px;
     border-radius: 7px;
     color: #56657a;
@@ -155,7 +165,13 @@ a {
     background: #f3f6fc;
 }
 
-/* Profil dan tombol Logout */
+.dropdown-menu a:hover,
+.dropdown-menu a.active {
+    background: #eaf1ff;
+    color: #1747a6;
+}
+
+/* Profil pengguna */
 .nav-right {
     display: flex;
     align-items: center;
@@ -171,8 +187,8 @@ a {
 
 .avatar {
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
     width: 36px;
     height: 36px;
     border-radius: 50%;
@@ -197,6 +213,7 @@ a {
     color: #8792a6;
 }
 
+/* Tombol Logout */
 .logout-btn {
     padding: 9px 14px;
     border: 1px solid #e2e7ef;
@@ -207,7 +224,20 @@ a {
     cursor: not-allowed;
 }
 
-/* Area konten */
+.logout-btn:not(:disabled) {
+    cursor: pointer;
+    color: #b42318;
+}
+
+.logout-btn:not(:disabled):hover {
+    background: #fff1f1;
+}
+
+
+/* ==============================
+   AREA KONTEN
+   ============================== */
+
 .page-container {
     max-width: 1440px;
     margin: auto;
@@ -235,7 +265,12 @@ a {
     font-size: 14px;
 }
 
-/* Kartu statistik Dashboard sementara */
+
+/* ==============================
+   DASHBOARD
+   ============================== */
+
+/* Kartu statistik */
 .summary-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -278,11 +313,15 @@ a {
     font-size: 17px;
 }
 
-/* Flash message */
+
+/* ==============================
+   FLASH MESSAGE
+   ============================== */
+
 .alert {
     padding: 14px 18px;
-    border-radius: 9px;
     margin-bottom: 20px;
+    border-radius: 9px;
     font-size: 13px;
 }
 
@@ -296,67 +335,15 @@ a {
     background: #fee2e2;
 }
 
-/* Penyesuaian untuk tablet dan HP */
-@media (max-width: 1050px) {
-    .topbar {
-        grid-template-columns: 1fr auto;
-        gap: 14px;
-        padding: 14px 20px;
-    }
 
-    .nav-center {
-        grid-column: 1 / -1;
-        grid-row: 2;
-        justify-content: center;
-        overflow-x: auto;
-        padding-bottom: 5px;
-    }
+/* ==============================
+   HALAMAN LOGIN
+   ============================== */
 
-    .nav-right {
-        grid-column: 2;
-        grid-row: 1;
-    }
-
-    .summary-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 600px) {
-    .topbar {
-        padding: 12px;
-    }
-
-    .brand-name small,
-    .account-text,
-    .logout-btn {
-        display: none;
-    }
-
-    .nav-center {
-        justify-content: flex-start;
-        gap: 7px;
-    }
-
-    .nav-link {
-        font-size: 12px;
-    }
-
-    .page-container {
-        padding: 24px 16px;
-    }
-
-    .summary-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-
-/* Halaman Login sementara */
 .login-page {
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
     min-height: 100vh;
     padding: 24px;
     background: #f5f7fb;
@@ -391,6 +378,7 @@ a {
     font-size: 13px;
 }
 
+/* Form Login */
 .login-form {
     display: flex;
     flex-direction: column;
@@ -479,24 +467,405 @@ a {
     border-color: #1747a6;
 }
 
-/* Tombol Logout setelah diaktifkan */
-.logout-btn:not(:disabled) {
-    cursor: pointer;
-    color: #b42318;
+
+/* ==============================
+   DATA MASTER - TOOLBAR
+   ============================== */
+
+.dm-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
 }
 
-.logout-btn:not(:disabled):hover {
-    background: #fff1f1;
+/* Pencarian dan filter */
+.dm-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
 }
+
+.dm-search input,
+.dm-search select,
+.dm-field input,
+.dm-field select {
+    padding: 11px 13px;
+    border: 1px solid #dce3ee;
+    border-radius: 8px;
+    background: white;
+    color: #172b4d;
+    font: inherit;
+    font-size: 13px;
+}
+
+.dm-search input {
+    min-width: 230px;
+}
+
+/* Tombol utama */
+.dm-search button,
+.dm-btn-primary {
+    display: inline-block;
+    padding: 11px 15px;
+    border: none;
+    border-radius: 8px;
+    background: #1747a6;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+/* ==============================
+   DATA MASTER - TABEL
+   ============================== */
+
+.dm-panel,
+.dm-form-panel {
+    background: white;
+    border: 1px solid #e7ebf3;
+    border-radius: 14px;
+    padding: 22px;
+}
+
+/* Tabel hasil View */
+.dm-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.dm-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 13px;
+}
+
+.dm-table th {
+    padding: 15px;
+    background: #f5f7fb;
+    color: #56657a;
+    white-space: nowrap;
+}
+
+.dm-table td {
+    padding: 15px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.dm-empty {
+    text-align: center;
+    color: #8995a7;
+}
+
+/* Badge status */
+.dm-status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.dm-active {
+    color: #166534;
+    background: #dcfce7;
+}
+
+.dm-inactive {
+    color: #991b1b;
+    background: #fee2e2;
+}
+
+
+/* ==============================
+   DATA MASTER - TOMBOL AKSI
+   ============================== */
+
+.dm-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.dm-actions form {
+    margin: 0;
+}
+
+.dm-btn-edit,
+.dm-btn-delete,
+.dm-btn-light {
+    display: inline-block;
+    padding: 9px 13px;
+    border-radius: 7px;
+    font-size: 12px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Tombol Edit */
+.dm-btn-edit {
+    background: #eaf1ff;
+    color: #1747a6;
+    border: 1px solid #c9d9f6;
+}
+
+/* Tombol Hapus */
+.dm-btn-delete {
+    background: #fff1f1;
+    color: #b42318;
+    border: 1px solid #ffd4d4;
+}
+
+/* Tombol Batal dan Reset */
+.dm-btn-light {
+    background: white;
+    color: #56657a;
+    border: 1px solid #dce3ee;
+}
+
+/* Tombol nonaktif */
+.dm-disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+
+/* ==============================
+   DATA MASTER - PAGINATION
+   ============================== */
+
+.dm-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding-top: 20px;
+    font-size: 12px;
+    color: #78869a;
+}
+
+
+/* ==============================
+   DATA MASTER - FORM TAMBAH & EDIT
+   ============================== */
+
+/* Card memenuhi lebar area konten */
+.dm-form-panel {
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Form dua kolom */
+.dm-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 24px;
+    align-items: start;
+}
+
+/* Field yang memenuhi lebar card */
+.dm-field-full {
+    grid-column: 1 / -1;
+}
+
+/* Label dan input */
+.dm-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 22px;
+}
+
+.dm-field label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.dm-field input,
+.dm-field select {
+    width: 100%;
+}
+
+/* Field dalam grid */
+.dm-form-grid .dm-field {
+    min-width: 0;
+    margin-bottom: 0;
+}
+
+.dm-form-grid input,
+.dm-form-grid select {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Tombol di bawah form */
+.dm-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #edf0f5;
+}
+
+
+/* ==============================
+   MARGIN PENJUALAN
+   ============================== */
+
+/* Informasi margin aktif */
+.margin-active-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 24px;
+    padding: 24px;
+    background: #eaf1ff;
+    border: 1px solid #cdddf9;
+    border-radius: 14px;
+}
+
+.margin-active-panel span {
+    font-size: 13px;
+    font-weight: 600;
+    color: #56657a;
+}
+
+.margin-active-panel strong {
+    font-size: 32px;
+    color: #1747a6;
+}
+
+.margin-active-panel small {
+    font-size: 12px;
+    color: #78869a;
+}
+
+/* Status pada form Margin */
+.dm-status-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 10px;
+    min-height: 40px;
+}
+
+.dm-status-info small {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #78869a;
+}
+
+
+/* ==============================
+   RESPONSIVE - TABLET
+   ============================== */
+
+@media (max-width: 1050px) {
+    .topbar {
+        grid-template-columns: 1fr auto;
+        gap: 14px;
+        padding: 14px 20px;
+    }
+
+    .nav-center {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-content: center;
+        overflow-x: auto;
+        padding-bottom: 5px;
+    }
+
+    .nav-right {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* ==============================
+   RESPONSIVE - FORM
+   ============================== */
+
+@media (max-width: 768px) {
+    /* Ubah form menjadi satu kolom */
+    .dm-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dm-field-full {
+        grid-column: auto;
+    }
+}
+
+
+/* ==============================
+   RESPONSIVE - MOBILE
+   ============================== */
 
 @media (max-width: 600px) {
+    /* Navbar */
+    .topbar {
+        padding: 12px;
+    }
+
+    .brand-name small,
+    .account-text {
+        display: none;
+    }
+
+    .nav-center {
+        justify-content: flex-start;
+        gap: 7px;
+    }
+
+    .nav-link {
+        font-size: 12px;
+    }
+
+    .nav-right {
+        gap: 8px;
+    }
+
     .logout-btn {
         display: inline-flex;
         padding: 8px;
         font-size: 11px;
     }
 
-    .nav-right {
-        gap: 8px;
+    /* Area konten */
+    .page-container {
+        padding: 24px 16px;
+    }
+
+    /* Dashboard */
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Card Data Master */
+    .dm-panel,
+    .dm-form-panel {
+        padding: 15px;
+    }
+
+    /* Pencarian */
+    .dm-search,
+    .dm-search input {
+        width: 100%;
+        min-width: 0;
     }
 }
