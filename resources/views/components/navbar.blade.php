@@ -88,17 +88,30 @@
 
                 <div class="dropdown-menu">
 
-                    @if (in_array($roleId, [1, 2, 3, 4], true))
-                        <span>Pengadaan</span>
-                        <span>Penerimaan</span>
+                    @if (in_array((int) session('store_user.idrole'), [1, 2, 3, 4], true))
+                        <a href="{{ route('pengadaan.index') }}"
+                            class="{{ request()->routeIs('pengadaan.*') ? 'active' : '' }}">
+                            Pengadaan
+                        </a>
+
+                        <a href="{{ route('penerimaan.index') }}"
+                            class="{{ request()->routeIs('penerimaan.*') ? 'active' : '' }}">
+                            Penerimaan
+                        </a>
                     @endif
 
-                    @if (in_array($roleId, [1, 4, 5], true))
-                        <span>Penjualan</span>
+                    @if (in_array((int) session('store_user.idrole'), [1, 4, 5], true))
+                        <a href="{{ route('penjualan.index') }}"
+                            class="{{ request()->routeIs('penjualan.*') ? 'active' : '' }}">
+                            Penjualan
+                        </a>
                     @endif
 
-                    @if (in_array($roleId, [1, 2, 3, 4], true))
-                        <span>Retur</span>
+                    @if (in_array((int) session('store_user.idrole'), [1, 2, 3, 4], true))
+                        <a href="{{ route('retur.index') }}"
+                            class="{{ request()->routeIs('retur.*') ? 'active' : '' }}">
+                            Retur
+                        </a>
                     @endif
 
                 </div>
