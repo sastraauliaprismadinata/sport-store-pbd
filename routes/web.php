@@ -4,6 +4,10 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BarangController;
 use App\Http\Controllers\MarginController;
+use App\Http\Controllers\PenerimaanController;
+use App\Http\Controllers\PengadaanController;
+use App\Http\Controllers\PenjualanController;
+use App\Http\Controllers\ReturController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\SatuanController;
 use App\Http\Controllers\UserController;
@@ -206,5 +210,237 @@ Route::middleware('store.login')->group(function () {
         Route::post('/margin/{id}/activate', [MarginController::class, 'activate'])
             ->whereNumber('id')
             ->name('margin.activate');
+    });
+
+    // TRANSAKSI PENGADAAN
+    // READ: Owner, Admin Pengadaan, Gudang, Admin Stok.
+    Route::middleware('store.role:1,2,3,4')->group(function () {
+
+        // Daftar pengadaan.
+        Route::get('/pengadaan', [PengadaanController::class, 'index'])
+            ->name('pengadaan.index');
+
+        // Detail pengadaan.
+        Route::get('/pengadaan/{id}', [PengadaanController::class, 'show'])
+            ->whereNumber('id')
+            ->name('pengadaan.show');
+    });
+
+    // CUD: Owner dan Admin Pengadaan.
+    Route::middleware('store.role:1,2')->group(function () {
+
+        // Form tambah dan konfirmasi pengadaan.
+        Route::get('/pengadaan/create', [PengadaanController::class, 'create'])
+            ->name('pengadaan.create');
+
+        Route::post('/pengadaan', [PengadaanController::class, 'store'])
+            ->name('pengadaan.store');
+
+        // Tambah barang ke Session.
+        Route::post('/pengadaan/keranjang/tambah', [PengadaanController::class, 'addToCart'])
+            ->name('pengadaan.cart.add');
+
+        // Ubah jumlah barang dalam Session.
+        Route::patch('/pengadaan/keranjang/{idbarang}', [PengadaanController::class, 'updateCart'])
+            ->whereNumber('idbarang')
+            ->name('pengadaan.cart.update');
+
+        // Hapus satu barang dari Session.
+        Route::delete('/pengadaan/keranjang/{idbarang}', [PengadaanController::class, 'removeFromCart'])
+            ->whereNumber('idbarang')
+            ->name('pengadaan.cart.remove');
+
+        // Kosongkan seluruh Session keranjang.
+        Route::delete('/pengadaan/keranjang', [PengadaanController::class, 'clearCart'])
+            ->name('pengadaan.cart.clear');
+
+        // Tambah barang pada pengadaan yang sudah tersimpan.
+        Route::post('/pengadaan/{id}/detail', [PengadaanController::class, 'storeDetail'])
+            ->whereNumber('id')
+            ->name('pengadaan.detail.store');
+
+        // Ubah jumlah detail pengadaan.
+        Route::patch('/pengadaan/{id}/detail/{detail}', [PengadaanController::class, 'updateDetail'])
+            ->whereNumber(['id', 'detail'])
+            ->name('pengadaan.detail.update');
+
+        // Hapus detail pengadaan.
+        Route::delete('/pengadaan/{id}/detail/{detail}', [PengadaanController::class, 'destroyDetail'])
+            ->whereNumber(['id', 'detail'])
+            ->name('pengadaan.detail.destroy');
+
+        // Hapus seluruh pengadaan.
+        Route::delete('/pengadaan/{id}', [PengadaanController::class, 'destroy'])
+            ->whereNumber('id')
+            ->name('pengadaan.destroy');
+    });
+
+    // TRANSAKSI PENERIMAAN
+    // READ: Owner, Admin Pengadaan, Staff Gudang, Admin Stok.
+    Route::middleware('store.role:1,2,3,4')->group(function () {
+
+        // Daftar penerimaan.
+        Route::get('/penerimaan', [PenerimaanController::class, 'index'])
+            ->name('penerimaan.index');
+
+        // Detail penerimaan.
+        Route::get('/penerimaan/{id}', [PenerimaanController::class, 'show'])
+            ->whereNumber('id')
+            ->name('penerimaan.show');
+    });
+
+    // CUD: Owner dan Staff Gudang.
+    Route::middleware('store.role:1,3')->group(function () {
+
+        // Form penerimaan dan konfirmasi transaksi.
+        Route::get('/penerimaan/create', [PenerimaanController::class, 'create'])
+            ->name('penerimaan.create');
+
+        Route::post('/penerimaan', [PenerimaanController::class, 'store'])
+            ->name('penerimaan.store');
+
+        // Tambah barang sementara ke Session.
+        Route::post('/penerimaan/keranjang/tambah', [PenerimaanController::class, 'addToCart'])
+            ->name('penerimaan.cart.add');
+
+        // Ubah jumlah dan harga barang di Session.
+        Route::patch('/penerimaan/keranjang/{idbarang}', [PenerimaanController::class, 'updateCart'])
+            ->whereNumber('idbarang')
+            ->name('penerimaan.cart.update');
+
+        // Hapus satu barang dari Session.
+        Route::delete('/penerimaan/keranjang/{idbarang}', [PenerimaanController::class, 'removeFromCart'])
+            ->whereNumber('idbarang')
+            ->name('penerimaan.cart.remove');
+
+        // Kosongkan semua barang sementara.
+        Route::delete('/penerimaan/keranjang', [PenerimaanController::class, 'clearCart'])
+            ->name('penerimaan.cart.clear');
+
+        // Edit detail penerimaan melalui SP.
+        Route::patch('/penerimaan/{id}/detail/{detail}', [PenerimaanController::class, 'updateDetail'])
+            ->whereNumber(['id', 'detail'])
+            ->name('penerimaan.detail.update');
+
+        // Hapus detail penerimaan melalui SP.
+        Route::delete('/penerimaan/{id}/detail/{detail}', [PenerimaanController::class, 'destroyDetail'])
+            ->whereNumber(['id', 'detail'])
+            ->name('penerimaan.detail.destroy');
+
+        // Hapus seluruh penerimaan melalui SP.
+        Route::delete('/penerimaan/{id}', [PenerimaanController::class, 'destroy'])
+            ->whereNumber('id')
+            ->name('penerimaan.destroy');
+    });
+
+    // TRANSAKSI PENJUALAN
+    // READ: Owner, Admin Stok, dan Kasir.
+    Route::middleware('store.role:1,4,5')->group(function () {
+
+        // Daftar penjualan.
+        Route::get('/penjualan', [PenjualanController::class, 'index'])
+            ->name('penjualan.index');
+
+        // Cetak nota penjualan.
+        Route::get('/penjualan/{id}/nota', [PenjualanController::class, 'nota'])
+            ->whereNumber('id')
+            ->name('penjualan.nota');
+
+        // Detail penjualan (read-only).
+        Route::get('/penjualan/{id}', [PenjualanController::class, 'show'])
+            ->whereNumber('id')
+            ->name('penjualan.show');
+    });
+
+    // CREATE: Owner dan Kasir.
+    Route::middleware('store.role:1,5')->group(function () {
+
+        // Halaman kasir.
+        Route::get('/penjualan/create', [PenjualanController::class, 'create'])
+            ->name('penjualan.create');
+
+        // Konfirmasi dan simpan penjualan.
+        Route::post('/penjualan', [PenjualanController::class, 'store'])
+            ->name('penjualan.store');
+
+        // Klik kartu produk untuk tambah satu unit.
+        Route::post('/penjualan/keranjang/tambah', [PenjualanController::class, 'addToCart'])
+            ->name('penjualan.cart.add');
+
+        // Ubah jumlah sebelum konfirmasi.
+        Route::patch('/penjualan/keranjang/{idbarang}', [PenjualanController::class, 'updateCart'])
+            ->whereNumber('idbarang')
+            ->name('penjualan.cart.update');
+
+        // Hapus barang dari keranjang.
+        Route::delete('/penjualan/keranjang/{idbarang}', [PenjualanController::class, 'removeFromCart'])
+            ->whereNumber('idbarang')
+            ->name('penjualan.cart.remove');
+
+        // Batalkan seluruh keranjang.
+        Route::delete('/penjualan/keranjang', [PenjualanController::class, 'clearCart'])
+            ->name('penjualan.cart.clear');
+    });
+
+    // ==========================================
+    // TRANSAKSI RETUR
+    // ==========================================
+
+    // READ: Owner, Admin Pengadaan, Staff Gudang, Admin Stok.
+    Route::middleware('store.role:1,2,3,4')->group(function () {
+
+        // Daftar Retur.
+        Route::get('/retur', [ReturController::class, 'index'])
+            ->name('retur.index');
+
+        // Detail Retur.
+        Route::get('/retur/{id}', [ReturController::class, 'show'])
+            ->whereNumber('id')
+            ->name('retur.show');
+    });
+
+    // CUD: Owner dan Staff Gudang.
+    Route::middleware('store.role:1,3')->group(function () {
+
+        // Form Tambah Retur.
+        Route::get('/retur/create', [ReturController::class, 'create'])
+            ->name('retur.create');
+
+        // Konfirmasi Retur.
+        Route::post('/retur', [ReturController::class, 'store'])
+            ->name('retur.store');
+
+        // Tambah barang ke keranjang sementara.
+        Route::post('/retur/keranjang/tambah', [ReturController::class, 'addToCart'])
+            ->name('retur.cart.add');
+
+        // Ubah jumlah dan alasan di keranjang.
+        Route::patch('/retur/keranjang/{iddetail}', [ReturController::class, 'updateCart'])
+            ->whereNumber('iddetail')
+            ->name('retur.cart.update');
+
+        // Hapus satu barang dari keranjang.
+        Route::delete('/retur/keranjang/{iddetail}', [ReturController::class, 'removeFromCart'])
+            ->whereNumber('iddetail')
+            ->name('retur.cart.remove');
+
+        // Kosongkan keranjang sementara.
+        Route::delete('/retur/keranjang', [ReturController::class, 'clearCart'])
+            ->name('retur.cart.clear');
+
+        // Ubah detail Retur tersimpan.
+        Route::patch('/retur/{id}/detail/{detail}', [ReturController::class, 'updateDetail'])
+            ->whereNumber(['id', 'detail'])
+            ->name('retur.detail.update');
+
+        // Hapus detail Retur tersimpan.
+        Route::delete('/retur/{id}/detail/{detail}', [ReturController::class, 'destroyDetail'])
+            ->whereNumber(['id', 'detail'])
+            ->name('retur.detail.destroy');
+
+        // Hapus seluruh transaksi Retur.
+        Route::delete('/retur/{id}', [ReturController::class, 'destroy'])
+            ->whereNumber('id')
+            ->name('retur.destroy');
     });
 });
