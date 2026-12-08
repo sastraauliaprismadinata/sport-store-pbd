@@ -3,6 +3,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BarangController;
+use App\Http\Controllers\KartuStokController;
 use App\Http\Controllers\MarginController;
 use App\Http\Controllers\PenerimaanController;
 use App\Http\Controllers\PengadaanController;
@@ -382,10 +383,7 @@ Route::middleware('store.login')->group(function () {
             ->name('penjualan.cart.clear');
     });
 
-    // ==========================================
     // TRANSAKSI RETUR
-    // ==========================================
-
     // READ: Owner, Admin Pengadaan, Staff Gudang, Admin Stok.
     Route::middleware('store.role:1,2,3,4')->group(function () {
 
@@ -443,4 +441,9 @@ Route::middleware('store.login')->group(function () {
             ->whereNumber('id')
             ->name('retur.destroy');
     });
+
+    // Kartu Stok 
+    Route::get('/kartu-stok', [KartuStokController::class, 'index'])
+        ->middleware('store.role:1,2,3,4,5')
+        ->name('kartu-stok.index');
 });

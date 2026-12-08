@@ -3598,3 +3598,409 @@ a {
         width: 150px;
     }
 }
+
+
+/* =====================================
+   KARTU STOK - SUS STORE
+   ===================================== */
+
+.kst-page {
+    width: 100%;
+    min-width: 0;
+}
+
+.kst-heading {
+    margin-bottom: 22px;
+}
+
+.kst-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    color: #718096;
+    margin-bottom: 8px;
+}
+
+.kst-heading h1 {
+    margin: 0 0 8px;
+    font-size: 27px;
+    color: #172b4d;
+}
+
+.kst-heading p {
+    margin: 0;
+    font-size: 13px;
+    color: #718096;
+}
+
+/* STATISTIK */
+
+.kst-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.kst-card {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    padding: 22px;
+    border: 1px solid #e3e9f2;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.kst-card-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #6b7890;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.kst-card > strong {
+    color: #1747a6;
+    font-size: 30px;
+    line-height: 1.2;
+}
+
+.kst-card > strong.kst-green {
+    color: #21834c;
+}
+
+.kst-card > strong.kst-red {
+    color: #c43a3a;
+}
+
+.kst-card small {
+    font-size: 12px;
+    color: #8995a7;
+}
+
+/* PANEL RIWAYAT */
+
+.kst-panel {
+    min-width: 0;
+    padding: 23px;
+    border: 1px solid #e3e9f2;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.kst-panel-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.kst-panel-heading h2 {
+    margin: 0 0 7px;
+    color: #172b4d;
+    font-size: 18px;
+}
+
+.kst-panel-heading p {
+    margin: 0;
+    font-size: 12px;
+    color: #8995a7;
+}
+
+.kst-auto {
+    padding: 7px 12px;
+    background: #eef4ff;
+    border: 1px solid #d9e6fd;
+    border-radius: 20px;
+    color: #1747a6;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* SEARCH DAN FILTER */
+
+.kst-filter {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.kst-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.kst-field label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #34445e;
+}
+
+.kst-field input,
+.kst-field select {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 10px 13px;
+    background: #fff;
+    border: 1px solid #dce3ee;
+    border-radius: 8px;
+    color: #172b4d;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.kst-field input:focus,
+.kst-field select:focus {
+    outline: none;
+    border-color: #1747a6;
+}
+
+.kst-filter-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.kst-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.kst-btn-primary,
+.kst-btn-light {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.kst-btn-primary {
+    color: #fff;
+    background: #1747a6;
+    border: 1px solid #1747a6;
+}
+
+.kst-btn-primary:hover {
+    background: #103984;
+}
+
+.kst-btn-light {
+    color: #344969;
+    background: #f4f7fc;
+    border: 1px solid #e0e7f1;
+}
+
+.kst-btn-light:hover {
+    background: #e8effa;
+}
+
+/* TABEL */
+
+.kst-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.kst-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.kst-table th {
+    padding: 14px 12px;
+    background: #f7f9fc;
+    color: #637189;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.kst-table td {
+    padding: 16px 12px;
+    border-bottom: 1px solid #edf0f5;
+    color: #34445e;
+    vertical-align: middle;
+}
+
+.kst-id,
+.kst-reference {
+    font-weight: 700;
+    color: #1747a6;
+    white-space: nowrap;
+}
+
+.kst-product {
+    display: block;
+    color: #172b4d;
+    line-height: 1.5;
+}
+
+.kst-unit {
+    display: block;
+    margin-top: 4px;
+    color: #8995a7;
+    font-size: 11px;
+}
+
+/* JENIS TRANSAKSI */
+
+.kst-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.kst-badge-in {
+    background: #e8f7ed;
+    color: #21834c;
+}
+
+.kst-badge-sale {
+    background: #eef4ff;
+    color: #1747a6;
+}
+
+.kst-badge-return {
+    background: #fff4e5;
+    color: #a5661b;
+}
+
+.kst-table .kst-green {
+    color: #21834c;
+}
+
+.kst-table .kst-red {
+    color: #c43a3a;
+}
+
+.kst-empty {
+    text-align: center;
+    padding: 35px 12px !important;
+    color: #8995a7 !important;
+}
+
+/* PAGINATION */
+
+.kst-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 22px;
+}
+
+.kst-pagination p {
+    margin: 0;
+    font-size: 12px;
+    color: #718096;
+}
+
+.kst-pages {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.kst-pages a,
+.kst-page-disabled {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 35px;
+    padding: 8px 12px;
+    background: #f4f7fc;
+    border: 1px solid #e0e7f1;
+    border-radius: 7px;
+    color: #344969;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.kst-pages a:hover {
+    background: #e8effa;
+}
+
+.kst-page-disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.kst-current-page {
+    font-size: 12px;
+    font-weight: 700;
+    color: #34445e;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+    .kst-stats {
+        gap: 12px;
+    }
+
+    .kst-card {
+        padding: 17px;
+    }
+}
+
+@media (max-width: 600px) {
+    .kst-stats,
+    .kst-filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .kst-panel {
+        padding: 16px;
+    }
+
+    .kst-table {
+        min-width: 800px;
+    }
+
+    .kst-panel-heading {
+        flex-direction: column;
+    }
+}
+
+/* =====================================
+   PERBAIKAN TEKS NAVBAR KARTU STOK
+   ===================================== */
+
+.kst-nav-link {
+    display: inline-flex;
+    align-items: center;
+
+    font-family: inherit;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    line-height: 1.4;
+
+    color: #172b4d;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.kst-nav-link:hover {
+    color: #1747a6;
+}
