@@ -35,12 +35,11 @@
         <form action="{{ route('login.submit') }}" method="POST" class="login-form">
             @csrf
 
-            <label for="username">Username</label>
-            <input type="text" id="username" name="username" value="{{ old('username') }}" autocomplete="username"
+            <input type="text" name="username" id="username" placeholder="Masukkan username" autocomplete="username"
                 required>
 
-            <label for="password">Password</label>
-            <input type="password" id="password" name="password" autocomplete="current-password" required>
+            <input type="password" name="password" id="password" placeholder="Masukkan password"
+                autocomplete="current-password" required>
 
             @error('username')
                 <p class="field-error">{{ $message }}</p>
@@ -54,39 +53,6 @@
                 Login
             </button>
         </form>
-
-        {{-- Akun demo hanya ditampilkan di lingkungan lokal. --}}
-        @if (app()->environment('local'))
-            <div class="demo-section">
-                <h2>Pilih Akun Demo</h2>
-                <p>Klik role untuk mengisi form otomatis.</p>
-
-                <div class="demo-account-grid">
-                    <button type="button" class="demo-account" data-demo-username="Aditya" data-demo-password="dty123">
-                        Owner
-                    </button>
-
-                    <button type="button" class="demo-account" data-demo-username="Bintang"
-                        data-demo-password="bntng123">
-                        Admin Pengadaan
-                    </button>
-
-                    <button type="button" class="demo-account" data-demo-username="Candra"
-                        data-demo-password="cndr123">
-                        Staff Gudang
-                    </button>
-
-                    <button type="button" class="demo-account" data-demo-username="Dimas" data-demo-password="dms123">
-                        Admin Stok
-                    </button>
-
-                    <button type="button" class="demo-account" data-demo-username="Erlan" data-demo-password="rln123">
-                        Kasir
-                    </button>
-                </div>
-            </div>
-        @endif
-
     </section>
 </body>
 

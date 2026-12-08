@@ -4004,3 +4004,357 @@ a {
 .kst-nav-link:hover {
     color: #1747a6;
 }
+
+/* ==========================================
+   DASHBOARD SUS STORE
+   ========================================== */
+
+/* HALAMAN DASHBOARD */
+
+.dash-page {
+    width: 100%;
+    min-width: 0;
+    padding-bottom: 24px;
+}
+
+.dash-heading {
+    margin-bottom: 23px;
+}
+
+.dash-eyebrow {
+    margin-bottom: 8px;
+    color: #718096;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.dash-heading h1 {
+    margin: 0 0 8px;
+    color: #172b4d;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.dash-heading p {
+    margin: 0;
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   KARTU STATISTIK
+   ========================================== */
+
+.dash-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.dash-stats-three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.dash-stat-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    min-width: 0;
+    min-height: 120px;
+    padding: 22px;
+    border: 1px solid #e3e9f2;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.dash-stat-title {
+    color: #637189;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.dash-stat-number {
+    color: #1747a6;
+    font-size: 31px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.dash-stat-description {
+    color: #8995a7;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   PANEL RINGKASAN
+   ========================================== */
+
+.dash-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.dash-summary-single {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.dash-panel {
+    min-width: 0;
+    padding: 23px;
+    border: 1px solid #e3e9f2;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.dash-panel-heading {
+    margin-bottom: 20px;
+}
+
+.dash-panel-heading h2 {
+    margin: 0 0 7px;
+    color: #172b4d;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.dash-panel-heading p {
+    margin: 0;
+    color: #8995a7;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* RINGKASAN TRANSAKSI */
+
+.dash-summary-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.dash-summary-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 13px 0;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.dash-summary-row:first-child {
+    padding-top: 0;
+}
+
+.dash-summary-row:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.dash-summary-row span {
+    color: #34445e;
+    font-size: 13px;
+}
+
+.dash-summary-row strong {
+    color: #1747a6;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* RINGKASAN PERGERAKAN STOK */
+
+.dash-stock-summary {
+    display: flex;
+    flex-direction: column;
+}
+
+.dash-stock-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0 0 22px;
+}
+
+.dash-stock-item + .dash-stock-item {
+    padding: 20px 0 0;
+    border-top: 1px solid #edf0f5;
+}
+
+.dash-stock-item span {
+    color: #637189;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.dash-stock-item strong {
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.dash-stock-item strong small {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.dash-green {
+    color: #21834c !important;
+}
+
+.dash-red {
+    color: #c43a3a !important;
+}
+
+/* ==========================================
+   AKTIVITAS TERBARU
+   ========================================== */
+
+.dash-activity-panel {
+    margin-bottom: 20px;
+}
+
+.dash-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.dash-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.dash-table thead th {
+    padding: 14px 12px;
+    background: #f7f9fc;
+    color: #637189;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.dash-table tbody td {
+    padding: 16px 12px;
+    border-bottom: 1px solid #edf0f5;
+    color: #34445e;
+    vertical-align: middle;
+}
+
+.dash-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.dash-code {
+    color: #1747a6;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* LABEL JENIS TRANSAKSI */
+
+.dash-type {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.dash-type-pgd {
+    background: #edf0ff;
+    color: #5554a5;
+}
+
+.dash-type-pnm {
+    background: #e8f7ed;
+    color: #21834c;
+}
+
+.dash-type-pnj {
+    background: #eef4ff;
+    color: #1747a6;
+}
+
+.dash-type-rtr {
+    background: #fff4e5;
+    color: #a5661b;
+}
+
+/* NAMA BARANG */
+
+.dash-product {
+    display: block;
+    color: #172b4d;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.dash-product-unit {
+    display: block;
+    margin-top: 4px;
+    color: #8995a7;
+    font-size: 11px;
+}
+
+/* KONDISI BELUM ADA TRANSAKSI */
+
+.dash-empty {
+    padding: 35px 12px !important;
+    color: #8995a7 !important;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 900px) {
+
+    .dash-stats-three {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dash-summary-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .dash-stats,
+    .dash-stats-three {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .dash-heading h1 {
+        font-size: 23px;
+    }
+
+    .dash-panel {
+        padding: 16px;
+    }
+
+    .dash-stat-card {
+        padding: 18px;
+    }
+
+    .dash-stat-number {
+        font-size: 28px;
+    }
+
+    .dash-table {
+        min-width: 620px;
+    }
+}
