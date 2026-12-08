@@ -120,9 +120,10 @@
             <span class="nav-divider"></span>
 
             {{-- Semua role bisa melihat Kartu Stok --}}
-            <span class="nav-link nav-disabled">
+            <a href="{{ route('kartu-stok.index') }}"
+                class="kst-nav-link {{ request()->routeIs('kartu-stok.*') ? 'active' : '' }}">
                 Kartu Stok
-            </span>
+            </a>
 
         </nav>
 
