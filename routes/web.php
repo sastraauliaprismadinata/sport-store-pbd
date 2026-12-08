@@ -3,6 +3,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BarangController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KartuStokController;
 use App\Http\Controllers\MarginController;
 use App\Http\Controllers\PenerimaanController;
@@ -30,9 +31,9 @@ Route::post('/login', [AuthController::class, 'login'])
 Route::middleware('store.login')->group(function () {
 
     // Dashboard bisa diakses oleh semua role.
-    Route::view('/dashboard', 'dashboard.index')
-        ->middleware('store.role:1,2,3,4,5')
-        ->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->middleware('store.role:1,2,3,4,5')
+    ->name('dashboard');
 
     // Logout menggunakan method POST.
     Route::post('/logout', [AuthController::class, 'logout'])
