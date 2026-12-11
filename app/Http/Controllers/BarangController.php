@@ -72,6 +72,7 @@ class BarangController extends Controller
         // Ambil semua kolom langsung dari View.
         $rows = DB::select(
             "SELECT * FROM v_barang" . $where . "
+            ORDER BY `No` ASC
              LIMIT ? OFFSET ?",
             array_merge($params, [$perPage, $offset])
         );

@@ -218,7 +218,8 @@
                                 <option value="">Pilih Barang</option>
 
                                 @foreach ($barangTersedia as $barang)
-                                    <option value="{{ $barang->iddetail }}"
+                                    <option value="{{ $barang->iddetail }}" data-sisa="{{ (int) $barang->sisa_retur }}"
+                                        data-stok="{{ (int) $barang->stok }}"
                                         {{ old('iddetail') == $barang->iddetail ? 'selected' : '' }}>
                                         {{ $barang->nama }}
                                         — Sisa {{ $barang->sisa_retur }}
@@ -242,7 +243,11 @@
                                 </label>
 
                                 <input type="number" id="jumlah" name="jumlah" value="{{ old('jumlah', 1) }}"
-                                    min="1" max="2147483647" required>
+                                    min="1" max="2147483647" step="1" required>
+
+                                <small class="rtr-hint" id="rtr-batas-info" aria-live="polite">
+                                    Pilih barang untuk melihat jumlah maksimal retur.
+                                </small>
 
                                 @error('jumlah')
                                     <small class="rtr-error">
@@ -362,7 +367,13 @@
                                 </label>
 
                                 <input type="number" id="qty_{{ $item->iddetail }}" name="jumlah"
-                                    value="{{ $item->jumlah }}" min="1" max="2147483647" required>
+                                    value="{{ $item->jumlah }}" min="1"
+                                    max="{{ max(1, min((int) $item->sisa_retur, (int) $item->stok)) }}" step="1"
+                                    required>
+
+                                <small class="rtr-hint">
+                                    Maksimal {{ min((int) $item->sisa_retur, (int) $item->stok) }} unit.
+                                </small>
                             </div>
 
                             <div class="rtr-field">
@@ -457,5 +468,77 @@
         </aside>
 
     </div>
+
+    {{-- Batas jumlah retur mengikuti sisa retur dan stok tersedia. --}}
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const barang = document.getElementById('iddetail');
+            const jumlah = document.getElementById('jumlah');
+            const info = document.getElementById('rtr-batas-info');
+
+            if (!barang || !jumlah || !info) return;
+
+            function perbaruiBatas() {
+                const pilihan = barang.selectedOptions[0];
+                const terpilih = Boolean(pilihan && pilihan.value);
+
+                const sisa = terpilih ?
+                    Number(pilihan.dataset.sisa || 0) :
+                    0;
+
+                const stok = terpilih ?
+                    Number(pilihan.dataset.stok || 0) :
+                    0;
+
+                // Ambil nilai terkecil antara sisa retur dan stok.
+                const maksimal = Math.max(0, Math.min(sisa, stok));
+
+                jumlah.min = '1';
+                jumlah.max = String(maksimal);
+                jumlah.disabled = maksimal < 1;
+
+                if (maksimal > 0) {
+                    const nilai = Number(jumlah.value);
+
+                    if (
+                        !jumlah.value ||
+                        !Number.isInteger(nilai) ||
+                        nilai < 1
+                    ) {
+                        jumlah.value = 1;
+                    } else if (nilai > maksimal) {
+                        jumlah.value = maksimal;
+                    }
+                } else {
+                    jumlah.value = '';
+                }
+
+                info.textContent = !terpilih ?
+                    'Pilih barang untuk melihat jumlah maksimal retur.' :
+                    `Maksimal retur ${maksimal} unit (sisa retur ${sisa}, stok ${stok}).`;
+            }
+
+            // Perbarui batas saat memilih barang.
+            barang.addEventListener('change', perbaruiBatas);
+
+            // Langsung batasi ketika angka diketik.
+            jumlah.addEventListener('input', function() {
+                const maksimal = Number(jumlah.max);
+
+                if (
+                    maksimal > 0 &&
+                    Number(jumlah.value) > maksimal
+                ) {
+                    jumlah.value = maksimal;
+                }
+            });
+
+            // Validasi ulang saat selesai mengisi.
+            jumlah.addEventListener('change', perbaruiBatas);
+
+            // Periksa pilihan ketika halaman dimuat.
+            perbaruiBatas();
+        });
+    </script>
 
 @endsection
