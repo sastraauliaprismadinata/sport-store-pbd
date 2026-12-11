@@ -4,56 +4,113 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Login | SUS Store</title>
 
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
-    <script src="{{ asset('js/app.js') }}" defer></script>
+    <link rel="stylesheet" href="{{ asset('css/finalisasi.css') }}">
 </head>
 
-<body class="login-page">
-    <section class="login-card">
+<body class="sus-login-page">
+    <main class="sus-login-shell">
 
-        <div class="login-heading">
-            <div class="brand-logo">S</div>
-            <h1>SUS Store</h1>
-            <p>Login untuk mengelola toko</p>
-        </div>
+        {{-- Panel kiri --}}
+        <section class="sus-login-branding">
+            <div class="sus-login-brand-overlay"></div>
 
-        @if (session('success'))
-            <div class="alert alert-success">
-                {{ session('success') }}
+
+            <div class="sus-login-brand-top">
+                <div class="sus-login-topbar-brand">
+
+                    {{-- Logo simbol --}}
+                    <div class="sus-login-logo-icon">
+                        <img src="{{ asset('images/logo-sus.png') }}" alt="Logo SUS Store" class="sus-login-top-symbol">
+                    </div>
+
+                    {{-- Tulisan SUS Store --}}
+                    <div class="sus-login-logo-text">
+                        <img src="{{ asset('images/logo-teks-sus.png') }}" alt="SUS Store"
+                            class="sus-login-top-wordmark">
+                    </div>
+
+                </div>
             </div>
-        @endif
 
-        @if (session('error'))
-            <div class="alert alert-error">
-                {{ session('error') }}
+
+            <div class="sus-login-brand-content">
+                <span class="sus-login-kicker">SPORT EQUIPMENT MANAGEMENT</span>
+
+                <h1>
+                    MOVE FORWARD.
+                    <span>STAY AHEAD.</span>
+                </h1>
+
+                <div class="sus-login-brand-divider"></div>
+
+                <div class="sus-login-brand-footer">
+                    <span>MANAGE.</span>
+                    <span>TRACK.</span>
+                    <span>GROW.</span>
+                </div>
             </div>
-        @endif
+        </section>
 
-        <form action="{{ route('login.submit') }}" method="POST" class="login-form">
-            @csrf
+        {{-- Panel kanan --}}
+        <section class="sus-login-form-side">
+            <div class="sus-login-form-container">
 
-            <input type="text" name="username" id="username" placeholder="Masukkan username" autocomplete="username"
-                required>
+                <div class="sus-login-heading">
+                    <span class="sus-login-eyebrow">ACCOUNT ACCESS</span>
+                    <h2>WELCOME BACK.</h2>
+                    <p>
+                        Masukkan username dan password untuk mengakses SUS Store.
+                    </p>
+                </div>
 
-            <input type="password" name="password" id="password" placeholder="Masukkan password"
-                autocomplete="current-password" required>
+                @if (session('success'))
+                    <div class="alert alert-success">
+                        {{ session('success') }}
+                    </div>
+                @endif
 
-            @error('username')
-                <p class="field-error">{{ $message }}</p>
-            @enderror
+                @if (session('error'))
+                    <div class="alert alert-error">
+                        {{ session('error') }}
+                    </div>
+                @endif
 
-            @error('password')
-                <p class="field-error">{{ $message }}</p>
-            @enderror
+                <form action="{{ route('login.submit') }}" method="POST" class="sus-login-form">
+                    @csrf
 
-            <button type="submit" class="login-button">
-                Login
-            </button>
-        </form>
-    </section>
+                    <div class="sus-login-field">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" value="{{ old('username') }}"
+                            placeholder="Masukkan username" autocomplete="username" required autofocus>
+                        @error('username')
+                            <p class="field-error">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <div class="sus-login-field">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Masukkan password"
+                            autocomplete="current-password" required>
+                        @error('password')
+                            <p class="field-error">{{ $message }}</p>
+                        @enderror
+                    </div>
+
+                    <button type="submit" class="sus-login-submit">
+                        LOGIN
+                    </button>
+                </form>
+
+                <div class="sus-login-bottom">
+                    <span>SUS STORE MANAGEMENT SYSTEM</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
 </body>
 
 </html>

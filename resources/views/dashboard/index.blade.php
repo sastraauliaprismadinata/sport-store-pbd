@@ -7,37 +7,37 @@
     <div class="dash-page">
 
         {{-- =====================================
-         JUDUL DASHBOARD
+         HEADER DASHBOARD
          ===================================== --}}
 
-        <div class="dash-heading">
+        <header class="dash-heading">
 
             <div class="dash-eyebrow">
-                BERANDA / DASHBOARD
+                SUS STORE / MANAGEMENT OVERVIEW
             </div>
 
-            <h1>Dashboard</h1>
+            <h1>DASHBOARD.</h1>
 
             <p>
                 @if ($role === 1)
-                    Ringkasan aktivitas transaksi dan
-                    persediaan SUS Store.
+                    Ringkasan aktivitas transaksi dan persediaan
+                    SUS Store dalam satu tampilan.
                 @else
                     Ringkasan informasi operasional
                     untuk {{ $namaRole }}.
                 @endif
             </p>
 
-        </div>
+        </header>
 
         {{-- =====================================
-         KARTU STATISTIK SESUAI ROLE
+         KARTU STATISTIK BERDASARKAN ROLE
          ===================================== --}}
 
-        <div class="dash-stats {{ $role === 3 ? 'dash-stats-three' : '' }}">
+        <section class="dash-stats {{ $role === 3 ? 'dash-stats-three' : '' }}" aria-label="Statistik utama">
 
             @foreach ($kartu as $item)
-                <div class="dash-stat-card">
+                <article class="dash-stat-card">
 
                     <span class="dash-stat-title">
                         {{ $item['judul'] }}
@@ -51,10 +51,10 @@
                         {{ $item['keterangan'] }}
                     </small>
 
-                </div>
+                </article>
             @endforeach
 
-        </div>
+        </section>
 
         {{-- =====================================
          RINGKASAN OWNER DAN ADMIN STOK
@@ -62,50 +62,45 @@
 
         @if ($role === 1 || $role === 4)
 
-            <div class="dash-summary-grid {{ $role === 4 ? 'dash-summary-single' : '' }}">
+            <div class="dash-summary-grid
+                    {{ $role === 4 ? 'dash-summary-single' : '' }}">
 
                 {{-- RINGKASAN TRANSAKSI OWNER --}}
                 @if ($role === 1)
+
                     <section class="dash-panel">
 
                         <div class="dash-panel-heading">
                             <h2>Ringkasan Transaksi</h2>
-                            <p>Jumlah seluruh transaksi tercatat</p>
+
+                            <p>
+                                Jumlah seluruh transaksi tercatat
+                            </p>
                         </div>
 
                         <div class="dash-summary-list">
 
-                            <div class="dash-summary-row">
-                                <span>Pengadaan</span>
-                                <strong>
-                                    {{ number_format($jumlah['pengadaan'], 0, ',', '.') }}
-                                </strong>
-                            </div>
+                            @foreach ([
+            'Pengadaan' => 'pengadaan',
+            'Penerimaan' => 'penerimaan',
+            'Penjualan' => 'penjualan',
+            'Retur' => 'retur',
+        ] as $label => $key)
+                                <div class="dash-summary-row">
 
-                            <div class="dash-summary-row">
-                                <span>Penerimaan</span>
-                                <strong>
-                                    {{ number_format($jumlah['penerimaan'], 0, ',', '.') }}
-                                </strong>
-                            </div>
+                                    <span>{{ $label }}</span>
 
-                            <div class="dash-summary-row">
-                                <span>Penjualan</span>
-                                <strong>
-                                    {{ number_format($jumlah['penjualan'], 0, ',', '.') }}
-                                </strong>
-                            </div>
+                                    <strong>
+                                        {{ number_format($jumlah[$key], 0, ',', '.') }}
+                                    </strong>
 
-                            <div class="dash-summary-row">
-                                <span>Retur</span>
-                                <strong>
-                                    {{ number_format($jumlah['retur'], 0, ',', '.') }}
-                                </strong>
-                            </div>
+                                </div>
+                            @endforeach
 
                         </div>
 
                     </section>
+
                 @endif
 
                 {{-- RINGKASAN PERGERAKAN STOK --}}
@@ -113,27 +108,36 @@
 
                     <div class="dash-panel-heading">
                         <h2>Ringkasan Pergerakan Stok</h2>
-                        <p>Akumulasi mutasi persediaan</p>
+
+                        <p>
+                            Akumulasi mutasi persediaan
+                        </p>
                     </div>
 
                     <div class="dash-stock-summary">
 
                         <div class="dash-stock-item">
+
                             <span>Stok Masuk</span>
 
                             <strong class="dash-green">
                                 {{ number_format((int) $ringkasanStok->total_masuk, 0, ',', '.') }}
+
                                 <small>unit</small>
                             </strong>
+
                         </div>
 
                         <div class="dash-stock-item">
+
                             <span>Stok Keluar</span>
 
                             <strong class="dash-red">
                                 {{ number_format((int) $ringkasanStok->total_keluar, 0, ',', '.') }}
+
                                 <small>unit</small>
                             </strong>
+
                         </div>
 
                     </div>
@@ -145,8 +149,8 @@
         @endif
 
         {{-- =====================================
-         AKTIVITAS TERBARU
-         OWNER, PENGADAAN, GUDANG, KASIR
+         AKTIVITAS TRANSAKSI TERBARU
+         OWNER, ADMIN PENGADAAN, GUDANG, KASIR
          ===================================== --}}
 
         @if (in_array($role, [1, 2, 3, 5], true))
@@ -187,7 +191,6 @@
 
                             @forelse ($aktivitas as $item)
                                 @php
-
                                     $prefix = match ($item->jenis) {
                                         'Pengadaan' => 'PGD',
                                         'Penerimaan' => 'PNM',
@@ -263,8 +266,8 @@
                     <h2>Mutasi Stok Terbaru</h2>
 
                     <p>
-                        Lima pergerakan stok terbaru berdasarkan
-                        v_kartu_stok.
+                        Lima pergerakan stok terbaru
+                        berdasarkan v_kartu_stok.
                     </p>
 
                 </div>
@@ -295,7 +298,7 @@
 
                                 <tr>
 
-                                    {{-- No asli dari View, tanpa KST --}}
+                                    {{-- No langsung dari v_kartu_stok --}}
                                     <td>
                                         <strong>
                                             {{ $item->{'No'} }}
@@ -307,6 +310,7 @@
                                     </td>
 
                                     <td>
+
                                         <strong class="dash-product">
                                             {{ $item->{'Nama Barang'} }}
                                         </strong>
@@ -314,6 +318,7 @@
                                         <small class="dash-product-unit">
                                             {{ $item->{'Satuan'} }}
                                         </small>
+
                                     </td>
 
                                     <td>
@@ -321,6 +326,7 @@
                                     </td>
 
                                     <td>
+
                                         @if ($masuk > 0)
                                             <strong class="dash-green">
                                                 +{{ $masuk }}
@@ -328,9 +334,11 @@
                                         @else
                                             —
                                         @endif
+
                                     </td>
 
                                     <td>
+
                                         @if ($keluar > 0)
                                             <strong class="dash-red">
                                                 -{{ $keluar }}
@@ -338,6 +346,7 @@
                                         @else
                                             —
                                         @endif
+
                                     </td>
 
                                     <td>
